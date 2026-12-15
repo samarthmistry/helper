@@ -1,5 +1,5 @@
 <project_context>
-- `fitness_tracker` is a Python app for tracking my personal fitness.
+- [project-name] is a Python app for [purpose].
 - It is managed by `uv` (`pyproject.toml`, `uv.lock`, `.venv/`).
 
 ## Directory Layout
@@ -11,11 +11,23 @@
 </project_context>
 
 <code_requirements>
-- Target Python 3.15 exclusively; use modern syntax, native typing (`X | None`, built-in generics), and the latest stdlib features without legacy compatibility workarounds.
-- The code must be type-complete.
+- Target Python 3.15 exclusively; no compatibility shims for older versions.
 - Prefer simple, direct implementations; avoid speculative abstractions without concrete current callers.
 
+## Modern Python Idioms
+- Use `frozendict` for immutable mappings and `sentinel("NAME")` instead of `object()` (usable directly in type annotations).
+- Use `[*x for x in xs]` to flatten eagerly and `(*x for x in xs)` to flatten lazily (parenthesize when passing to a call) rather than `itertools.chain.from_iterable`.
+- Use `except A, B:` without parentheses (parentheses are still required with `as`).
+- Omit redundant `encoding="utf-8"` on `open()` and `pathlib` calls for UTF-8 data.
+
+## Typing
+- The code MUST be type-complete.
+- Use `X | None`, built-in generics, `def f[T]`, `type X = ...`, and `typing.TypeIs` over `TypeGuard` (use `TypeGuard` only when the narrowed type isn't a subtype of the input, or you don't want the negative branch narrowed).
+- Do NOT use `typing.Optional`/`List`/`Dict`, `typing_extensions`, `from __future__ import annotations`, or quoted forward references.
+
 ## Imports
+- Default to module-scope lazy imports (`lazy import x`, `lazy from x import y`). Keep imports eager if they have import-time side effects, are used at import time (base classes, decorators, module-level calls), or sit inside `try/except ImportError`.
+- Avoid function-local imports and `if TYPE_CHECKING:` (reserve `TYPE_CHECKING` only for packages not installed at runtime).
 - When re-exporting a symbol, ALWAYS use an explicit alias (`from x import y as y`) unless it is listed in `__all__`, because `ruff` removes bare re-exports during lint fixes.
 
 ## Error Handling & Logging
@@ -34,9 +46,10 @@
 
 ## Documentation
 - Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and NEVER reference previous code state or change history.
+  - Exception: ADRs may record dropped approaches under Considered Options.
 - Write Google-style docstrings for all public modules, classes, functions, and methods; skip boilerplate on trivial private helpers and self-evident tests.
-- Document all applicable docstring sections (`Args`, `Returns`/`Yields`, `Raises`, and `Attributes`), and include `Examples` when useful.
-- Do NOT include types in docstrings since the code is type-annotated.
+  - Document all applicable docstring sections: `Args`, `Returns`/`Yields`, `Raises`, and `Attributes`; include `Examples` when useful.
+  - Do NOT include types in docstrings since the code is type-annotated.
 </code_requirements>
 
 <working_instructions>
