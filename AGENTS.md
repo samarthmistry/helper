@@ -1,5 +1,5 @@
 <project_context>
-- [project-name] is a Python app for [purpose].
+- `fitness_tracker` is a Python app for tracking my personal fitness.
 - It is managed by `uv` (`pyproject.toml`, `uv.lock`, `.venv/`).
 
 ## Directory Layout
@@ -8,22 +8,17 @@
 - `docs/`: Project documentation.
 - `docs/adr/`: Architecture Decision Records (ADRs). Consult them before making architectural changes, and propose a new ADR for significant architectural decisions.
 - `.refs/`: Reference materials (READ-ONLY; DO NOT MODIFY).
+- `.notes/`: User's personal notes (DO NOT READ).
 </project_context>
 
 <code_requirements>
-- Target Python 3.15 exclusively; no compatibility shims for older versions.
+- Target Python >=3.15 exclusively; no compatibility shims for older versions.
 - Prefer simple, direct implementations; avoid speculative abstractions without concrete current callers.
-
-## Modern Python Idioms
-- Use `frozendict` for immutable mappings and `sentinel("NAME")` instead of `object()` (usable directly in type annotations).
-- Use `[*x for x in xs]` to flatten eagerly and `(*x for x in xs)` to flatten lazily (parenthesize when passing to a call) rather than `itertools.chain.from_iterable`.
-- Use `except A, B:` without parentheses (parentheses are still required with `as`).
-- Omit redundant `encoding="utf-8"` on `open()` and `pathlib` calls for UTF-8 data.
 
 ## Typing
 - The code MUST be type-complete.
 - Use `X | None`, built-in generics, `def f[T]`, `type X = ...`, and `typing.TypeIs` over `TypeGuard` (use `TypeGuard` only when the narrowed type isn't a subtype of the input, or you don't want the negative branch narrowed).
-- Do NOT use `typing.Optional`/`List`/`Dict`, `typing_extensions`, `from __future__ import annotations`, or quoted forward references.
+- Do NOT use `typing.Optional`/`List`/`Dict`, `from __future__ import annotations`, or quoted forward references.
 
 ## Imports
 - Default to module-scope lazy imports (`lazy import x`, `lazy from x import y`). Keep imports eager if they have import-time side effects, are used at import time (base classes, decorators, module-level calls), or sit inside `try/except ImportError`.
@@ -35,14 +30,20 @@
 - Use stdlib `logging` with a module-level `logger = logging.getLogger(__name__)`.
 
 ## Tests
-- New public behavior and bug fixes get tests. Start a bug fix with a failing regression test.
-- Write idiomatic `pytest` (plain functions, native `assert`, fixtures, `parametrize`) for example-based contracts, workflows, and discrete edge cases. Use `hypothesis` for invariants, parsers, and calculations over broad input spaces.
-- Check existing tests first: extend or parametrize them rather than duplicating. Add a test only when it guards against a meaningful behavioral regression, never a tautological one or one written just because code changed or to hit a branch.
-- Test contracts at the highest stable interface. Test a lower-level helper directly only when it owns a distinct invariant, boundary, or failure mode that cannot be proven cleanly from above.
-- Assert on observable outcomes rather than private call sequences, intermediate structures, or implementation details, so behavior-preserving refactors don't break tests.
-- Prefer real objects, `tmp_path`, and lightweight fakes over mocks. Mock only at external dependency boundaries (e.g. network, clock) to isolate I/O or nondeterminism, or when the interaction itself is part of the contract.
+
+### When to add one
+- Test new public behavior and meaningful behavioral bug fixes. Every test must guard against a meaningful behavioral regression, so never add a tautological one, or one just because code changed or to hit a branch.
+- Check existing tests first, and extend or parametrize them rather than duplicating.
+- Verify that a bug-fix regression test fails without the fix. Writing that failing test first is preferred for logic or state bugs, but not mandatory.
+
+### What to test
+- Test contracts at the highest stable interface. Test a lower-level helper directly only when it owns a distinct invariant, boundary, or failure mode that can't be proven cleanly from above.
 - Don't re-test stdlib or third-party behavior; test only how this code configures, constrains, or responds to it.
-- Type-annotate tests like any other code.
+- Assert on observable outcomes, not private call sequences, intermediate structures, or other implementation details, so behavior-preserving refactors don't break tests.
+
+### How to write it
+- Write idiomatic, type-annotated `pytest`. For example-based contracts, workflows, and discrete edge cases, use plain functions, native `assert`, fixtures, and `parametrize`. For invariants, parsers, and calculations over broad input spaces, use `hypothesis`.
+- Use real objects, `tmp_path`, and lightweight fakes. Mock only at external boundaries (e.g. network, clock) to isolate I/O or nondeterminism, or when the interaction itself is part of the contract.
 
 ## Documentation
 - Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and NEVER reference previous code state or change history.
@@ -50,6 +51,14 @@
 - Write Google-style docstrings for all public modules, classes, functions, and methods; skip boilerplate on trivial private helpers and self-evident tests.
   - Document all applicable docstring sections: `Args`, `Returns`/`Yields`, `Raises`, and `Attributes`; include `Examples` when useful.
   - Do NOT include types in docstrings since the code is type-annotated.
+
+## Modern Python Idioms
+- Use `frozendict` for immutable mappings and `sentinel("NAME")` instead of `object()` (usable directly in type annotations).
+- Use `[*x for x in xs]` to flatten eagerly and `(*x for x in xs)` to flatten lazily (parenthesize when passing to a call) rather than `itertools.chain.from_iterable`.
+- Use `except A, B:` without parentheses (parentheses are still required with `as`).
+- Omit redundant `encoding="utf-8"` on `open()` and `pathlib` calls for UTF-8 data.
+- Use `match` to destructure or dispatch on the shape of data (dataclasses, tuples, sequences, dict payloads, type + attributes). Use dotted names (`Color.RED`) for constants in patterns, since bare names capture. End enum/union matches with `case _: assert_never(x)`. Use `if/elif` or a dict for plain scalar equality.
+- Use `:=` only when it removes a duplicated call or extra line (`if m := rx.search(s):`, `while chunk := f.read(n):`, reusing a value in a comprehension filter). NEVER use it as a standalone statement or nested in complex expressions.
 </code_requirements>
 
 <working_instructions>
