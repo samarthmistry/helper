@@ -46,11 +46,10 @@
 - Use real objects, `tmp_path`, and lightweight fakes. Mock only at external boundaries (e.g. network, clock) to isolate I/O or nondeterminism, or when the interaction itself is part of the contract.
 
 ## Documentation
-- Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and NEVER reference previous code state or change history.
-  - Exception: ADRs may record dropped approaches under Considered Options.
-- Write Google-style docstrings for all public modules, classes, functions, and methods; skip boilerplate on trivial private helpers and self-evident tests.
-  - Document all applicable docstring sections: `Args`, `Returns`/`Yields`, `Raises`, and `Attributes`; include `Examples` when useful.
+- Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and NEVER reference previous code state or change history. The only exception is ADRs, which may record dropped approaches under Considered Options.
+- Write Google-style docstrings for all public modules, classes, functions, and methods, documenting every applicable section: `Args`, `Returns`/`Yields`, `Raises`, and `Attributes`. Include `Examples` when useful.
   - Do NOT include types in docstrings since the code is type-annotated.
+  - Skip docstrings on trivial private helpers and self-evident tests. For non-trivial tests, fixtures, and test helpers, write a concise summary docstring explaining the intent or scenario; structured sections are optional in `tests/`.
 
 ## Modern Python Idioms
 - Use `frozendict` for immutable mappings and `sentinel("NAME")` instead of `object()` (usable directly in type annotations).
