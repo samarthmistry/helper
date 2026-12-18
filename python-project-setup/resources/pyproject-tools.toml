@@ -1,0 +1,76 @@
+[tool.uv]
+add-bounds = "exact"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".agents"]
+
+[tool.ruff.lint]
+preview = true
+select = [
+    "F",
+    "E",
+    "W",
+    "I",
+    "D",
+    "DOC",
+    "B",
+    "S",
+    "UP",
+    "ANN",
+    "PYI",
+    "PT",
+    "C90",
+    "BLE",
+    "SIM",
+    "N",
+    "PLE",
+    "PLW",
+    "PLC",
+    "RUF",
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "undocumented-public-module",
+    "undocumented-public-class",
+    "undocumented-public-method",
+    "undocumented-public-function",
+    "undocumented-public-package",
+    "DOC",
+    "assert",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+skip-magic-trailing-comma = true
+docstring-code-format = true
+
+[tool.ty.src]
+exclude = [".agents"]
+
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+unsound-return = "error"
+unused-ignore-comment = "error"
+redundant-cast = "error"
+
+[tool.pytest]
+testpaths = ["tests"]
+strict = true
+addopts = ["-q", "-p", "no:cacheprovider"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

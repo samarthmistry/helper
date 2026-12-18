@@ -1,0 +1,11 @@
+{
+  "python-quality-checks": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "uv run -q --project .. python hooks/python-quality-checks/check_on_stop.py",
+        "timeout": 60
+      }
+    ]
+  }
+}
