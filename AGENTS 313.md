@@ -16,12 +16,11 @@
 - Prefer simple, direct implementations; avoid speculative abstractions without concrete current callers.
 
 ## Typing
-- The code MUST be type-complete.
-- Use `X | None`, built-in generics, `def f[T]`, `type X = ...`, and `typing.TypeIs` over `TypeGuard` (use `TypeGuard` only when the narrowed type isn't a subtype of the input, or you don't want the negative branch narrowed).
-- Do NOT use `typing.Optional`/`List`/`Dict`.
+- The code must be type-complete.
+- Use `X | None` and built-in generics (not `typing.Optional`/`List`/`Dict`), `def f[T]`, `type X = ...`, and `typing.TypeIs` over `TypeGuard` (use `TypeGuard` only when the narrowed type isn't a subtype of the input, or you don't want the negative branch narrowed).
 
 ## Imports
-- When re-exporting a symbol, ALWAYS use an explicit alias (`from x import y as y`) unless it is listed in `__all__`, because `ruff` removes bare re-exports during lint fixes.
+- When re-exporting a symbol, use an explicit alias (`from x import y as y`) unless it is listed in `__all__`, because `ruff` removes bare re-exports during lint fixes.
 
 ## Error Handling & Logging
 - Fail fast on invalid state or data. Only catch specific exceptions you can meaningfully handle; let unexpected exceptions propagate instead of silently swallowing them.
@@ -44,9 +43,9 @@
 - Use real objects, `tmp_path`, and lightweight fakes. Mock only at external boundaries (e.g. network, clock) to isolate I/O or nondeterminism, or when the interaction itself is part of the contract.
 
 ## Documentation
-- Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and NEVER reference previous code state or change history. The only exception is ADRs, which may record dropped approaches under Considered Options.
+- Treat code comments and `docs/` as living documentation: keep them up to date with code changes, and describe only the current state, without referencing previous code or change history. The only exception is ADRs, which may record dropped approaches under Considered Options.
 - Write Google-style docstrings for all public modules, classes, functions, and methods, documenting every applicable section: `Args`, `Returns`/`Yields`, `Raises`, and `Attributes`. Include `Examples` when useful.
-  - Do NOT include types in docstrings since the code is type-annotated.
+  - Leave types out of docstrings; the annotations already carry them.
   - Skip docstrings on trivial private helpers and self-evident tests. For non-trivial tests, fixtures, and test helpers, write a concise summary docstring explaining the intent or scenario; structured sections are optional in `tests/`.
 
 ## Modern Python Idioms
@@ -57,11 +56,11 @@
 <working_instructions>
 - Run project tools, scripts, and commands with `uv run`.
 - If a requirement is ambiguous or there's a meaningful architectural trade-off, ask the user before implementing.
-- Do NOT add new dependencies without user confirmation. When approved, use `uv add` (it is configured to pin exact versions automatically).
+- Always ask the user before adding a new dependency. When approved, use `uv add` (it is configured to pin exact versions automatically).
 
 ## Quality Checks
 - When you finish your turn, a hook runs `ruff` and `ty`, auto-fixes what it can, and reports any remaining issues.
-- Do NOT run `ruff` or `ty` manually (not even to verify your work), and do NOT end your turn early just to trigger the hook.
+- Leave `ruff` and `ty` to the hook: don't run them yourself, even to verify your work, and don't end your turn early just to trigger it.
 - If the hook reports issues, fix them properly and end your turn again. If it reports nothing, you are done.
-- NEVER loosen tool config, and do NOT use ignore comments (`# noqa`, `# ty: ignore`, `# type: ignore`) or type escape hatches (`typing.Any`, `typing.cast`) unless strictly unavoidable. When unavoidable, add a brief inline explanation and scope any ignore comment to the specific rule (e.g. `# noqa: E501`, `# ty: ignore[rule-name]`).
+- Don't loosen tool config, and don't use ignore comments (`# noqa`, `# ty: ignore`, `# type: ignore`) or type escape hatches (`typing.Any`, `typing.cast`) unless strictly unavoidable. When unavoidable, add a brief inline explanation and scope any ignore comment to the specific rule (e.g. `# noqa: E501`, `# ty: ignore[rule-name]`).
 </working_instructions>
