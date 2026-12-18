@@ -1,6 +1,12 @@
+# ┌────────────────┐
+# │ UV             │
+# └────────────────┘
 [tool.uv]
 add-bounds = "exact"
 
+# ┌────────────────┐
+# │ RUFF           │
+# └────────────────┘
 [tool.ruff]
 line-length = 100
 extend-exclude = [".agents"]
@@ -52,6 +58,9 @@ quote-style = "single"
 skip-magic-trailing-comma = true
 docstring-code-format = true
 
+# ┌────────────────┐
+# │ TY             │
+# └────────────────┘
 [tool.ty.src]
 exclude = [".agents"]
 
@@ -62,11 +71,17 @@ unsound-return = "error"
 unused-ignore-comment = "error"
 redundant-cast = "error"
 
+# ┌────────────────┐
+# │ PYTEST         │
+# └────────────────┘
 [tool.pytest]
 testpaths = ["tests"]
 strict = true
 addopts = ["-q", "-p", "no:cacheprovider"]
 
+# ┌────────────────┐
+# │ COVERAGE       │
+# └────────────────┘
 [tool.coverage.run]
 branch = true
 source = ["src"]
@@ -74,3 +89,33 @@ source = ["src"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
+
+# ┌────────────────┐
+# │ PREK           │
+# └────────────────┘
+[tool.prek]
+fail_fast = true
+
+[tool.prek.default_language_version]
+python = "${python_version}"
+
+[[tool.prek.repos]]
+repo = "https://github.com/pre-commit/pre-commit-hooks"
+rev = "v6.0.0"
+hooks = [
+    { id = "end-of-file-fixer" },
+    { id = "trailing-whitespace" },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+    { id = "check-merge-conflict" },
+    { id = "check-added-large-files" },
+]
+
+[[tool.prek.repos]]
+repo = "local"
+hooks = [
+    { id = "ruff-check", name = "ruff check", entry = "uv run ruff check --fix", language = "system", types_or = ["python", "pyi"], require_serial = true },
+    { id = "ruff-format", name = "ruff format", entry = "uv run ruff format", language = "system", types_or = ["python", "pyi"], require_serial = true },
+    { id = "ty-check", name = "ty check", entry = "uv run ty check", language = "system", types_or = ["python", "pyi"], pass_filenames = false },
+    { id = "pytest", name = "pytest", entry = "uv run pytest", language = "system", types_or = ["python", "pyi"], pass_filenames = false },
+]

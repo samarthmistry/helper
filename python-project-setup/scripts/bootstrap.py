@@ -24,6 +24,7 @@ DEV_DEPENDENCIES: tuple[str, ...] = (
     "pytest-cov",
     "pytest-randomly",
     "hypothesis",
+    "prek",
 )
 STARTER_DIRS: tuple[str, ...] = ("docs/adr", "tests", ".refs", ".notes")
 
@@ -43,9 +44,9 @@ htmlcov/
 QUALITY_CHECKS_SECTION = """
 ## Quality Checks
 - When you finish your turn, a hook runs `ruff` and `ty`, auto-fixes what it can, and reports any remaining issues.
-- Do NOT run `ruff` or `ty` manually (not even to verify your work), and do NOT end your turn early just to trigger the hook.
+- Leave `ruff` and `ty` to the hook: don't run them yourself, even to verify your work, and don't end your turn early just to trigger it.
 - If the hook reports issues, fix them properly and end your turn again. If it reports nothing, you are done.
-- NEVER loosen tool config, and do NOT use ignore comments (`# noqa`, `# ty: ignore`, `# type: ignore`) or type escape hatches (`typing.Any`, `typing.cast`) unless strictly unavoidable. When unavoidable, add a brief inline explanation and scope any ignore comment to the specific rule (e.g. `# noqa: E501`, `# ty: ignore[rule-name]`).
+- Don't loosen tool config, and don't use ignore comments (`# noqa`, `# ty: ignore`, `# type: ignore`) or type escape hatches (`typing.Any`, `typing.cast`) unless strictly unavoidable. When unavoidable, add a brief inline explanation and scope any ignore comment to the specific rule (e.g. `# noqa: E501`, `# ty: ignore[rule-name]`).
 """
 
 PYTHON_VERSION_RE = re.compile(r"^\d+\.\d+$")
@@ -124,7 +125,10 @@ def _configure_pyproject(target: Path, python_version: str) -> tuple[str, str]:
         msg = "Could not locate requires-python line in generated pyproject.toml."
         raise BootstrapError(msg)
 
-    tools_block = (RESOURCES_DIR / "pyproject-tools.toml").read_text().strip()
+    tools_template = Template(
+        (RESOURCES_DIR / "pyproject-tools.toml").read_text().strip()
+    )
+    tools_block = tools_template.substitute(python_version=python_version)
     final_text = f"{updated.rstrip()}\n\n{tools_block}\n"
     pyproject_path.write_text(final_text)
 
@@ -266,7 +270,13 @@ def _install_hooks(target: Path, hooks: list[str]) -> None:
     (agents_dir / "hooks.json").write_text(f"{json.dumps(merged_config, indent=2)}\n")
 
 
+def _install_git_hooks(target: Path) -> None:
+    if (target / ".git").exists():
+        _run(["uv", "run", "prek", "install"], cwd=target)
+
+
 def _verify_project(target: Path) -> None:
+    _run(["uv", "run", "prek", "validate-config", "pyproject.toml"], cwd=target)
     _run(["uv", "run", "ruff", "format", "--check"], cwd=target)
     _run(["uv", "run", "ruff", "check"], cwd=target)
     _run(["uv", "run", "ty", "check"], cwd=target)
@@ -355,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
             hooks=selected_hooks,
         )
         _install_hooks(target, selected_hooks)
+        _install_git_hooks(target)
         if not args.skip_verify:
             _verify_project(target)
     except BootstrapError as exc:
