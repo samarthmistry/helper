@@ -125,10 +125,7 @@ def _configure_pyproject(target: Path, python_version: str) -> tuple[str, str]:
         msg = "Could not locate requires-python line in generated pyproject.toml."
         raise BootstrapError(msg)
 
-    tools_template = Template(
-        (RESOURCES_DIR / "pyproject-tools.toml").read_text().strip()
-    )
-    tools_block = tools_template.substitute(python_version=python_version)
+    tools_block = (RESOURCES_DIR / "pyproject-tools.toml").read_text().strip()
     final_text = f"{updated.rstrip()}\n\n{tools_block}\n"
     pyproject_path.write_text(final_text)
 
