@@ -1,6 +1,7 @@
 ---
 name: grill-to-spec
-description: Interview the user to take a feature, plan, or architecture decision from a rough idea or draft to an agent-ready implementation spec, challenging assumptions and sharpening the domain language along the way. Use when the user asks to be grilled, or to pin down domain terminology even without a spec. Not for quick design questions, mechanical renames, or requests to start coding right away.
+description: Interview the user across a design tree to take a feature, plan, or architecture decision from a rough idea or draft to an agent-ready implementation spec—sharpening domain terminology, recording qualifying ADRs, and running a fresh-context adversarial review (or stopping without a spec).
+disable-model-invocation: true
 ---
 
 # Grill to Spec
@@ -45,7 +46,7 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a *later* round, not this one.
 
-**Look up facts yourself.** Finding *facts* is your job, not the user's. Whenever a frontier question needs a fact from the environment (filesystem, code, tools), find it yourself instead of asking the user, using a fresh-context sub-agent for broad searches where available. Only put *decisions* to the user, plus any fact the environment can't answer. Before sending each round, resolve every frontier question the environment can answer.
+**Look up facts yourself.** Finding *facts* is your job, not the user's. Whenever a frontier question needs a fact from the environment (filesystem, code, tools), find it yourself instead of asking the user, using a fresh-context sub-agent on `Gemini Helium (Medium)` for broad searches where available. Only put *decisions* to the user, plus any fact the environment can't answer. Before sending each round, resolve every frontier question the environment can answer.
 
 **Run active domain modeling inside every round.** Do not edit any files yet, but actively challenge and sharpen the model as concepts come up:
 
@@ -79,3 +80,13 @@ Once the user confirms, write only the approved artifacts in strict dependency o
 1. **Glossary**: Create or update `GLOSSARY.md` at the repo root lazily, only when there are confirmed terms to write. Follow [references/GLOSSARY-FORMAT.md](./references/GLOSSARY-FORMAT.md).
 2. **ADRs**: Follow [references/ADR-FORMAT.md](./references/ADR-FORMAT.md). Write new ADRs and changes to `Proposed` ADRs now. Changes to `Accepted` ADRs wait for the code, so record them as completion tasks in the spec. If the user opted out of the spec, leave `Accepted` ADRs unchanged and list all pending ADR changes, with approved text, and status flips in the final reply.
 3. **Spec**: If approved, synthesize the settled session into the user-specified file path using the template in [assets/SPEC-TEMPLATE.md](./assets/SPEC-TEMPLATE.md). Do not start a new interview during spec writing; purely synthesize what was already decided for a coding agent executing pure implementation in a fresh context window. Follow the writing rules at the top of the template. Never include full implementation code or working demos.
+
+### 5. Adversarial Spec Review
+
+Immediately after Step 4 (without pausing), if a spec was written, run one cold-start audit before handoff. Launch a fresh `research` subagent (`Role: Adversarial Spec Reviewer`, `Gemini Neon (Medium)` where available) with no conversation history—passing the spec path plus `GLOSSARY.md`, `docs/adr/`, and `AGENTS.md` (if present)—to challenge the spec against the codebase as an implementing agent.
+
+Ask for **Blocking** and **Non-blocking** findings covering ambiguities, codebase/ADR/rule contradictions, missed failure modes, and glossary/ADR boundary violations—while respecting `Out of Scope` and leaving internal decomposition to the implementer. Triage critically:
+
+- **Spec-only fixes** (omissions from settled decisions, wrong paths/symbols, glossary/template hygiene): patch the spec directly and summarize in the final reply.
+- **Open decisions, invalidated assumptions, or changes to signed-off `GLOSSARY.md` / `docs/adr/`**: put them to the user in a focused Step 2 `❓` round, then apply confirmed updates per Step 4.
+- **Subjective preferences or scope creep**: ignore.
