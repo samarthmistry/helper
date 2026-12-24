@@ -46,7 +46,7 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a *later* round, not this one.
 
-**Look up facts yourself.** Finding *facts* is your job, not the user's. Whenever a frontier question needs a fact from the environment (filesystem, code, tools), find it yourself instead of asking the user, using a fresh-context sub-agent on `Gemini Helium (Medium)` for broad searches where available. Only put *decisions* to the user, plus any fact the environment can't answer. Before sending each round, resolve every frontier question the environment can answer.
+**Look up facts yourself.** Finding *facts* is your job, not the user's. Whenever a frontier question needs a fact from the environment (filesystem, code, tools), find it yourself instead of asking the user, using a fresh `research` subagent on `Gemini Helium (Medium)` for detailed, multi-file, or broad repo or web lookups where available. Only put *decisions* to the user, plus any fact the environment can't answer. Before sending each round, resolve every frontier question the environment can answer.
 
 **Run active domain modeling inside every round.** Do not edit any files yet, but actively challenge and sharpen the model as concepts come up:
 
