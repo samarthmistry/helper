@@ -1,6 +1,7 @@
 ---
 name: python-project-setup
 description: Use this skill when the user asks to set up, initialize, scaffold, or bootstrap a new greenfield Python project using uv, ruff, ty, pytest, hypothesis, and project-scoped Antigravity hooks.
+disable-model-invocation: false
 ---
 
 # Python Project Setup
@@ -10,7 +11,7 @@ Automates greenfield Python project setup with `uv`-managed Python, exact depend
 ## Defaults
 
 - **Python:** `3.15` (`requires-python = "==3.15.*"`, uv-managed)
-- **Project type:** Standard packaged application (`uv init`; pass `--lib` for a library)
+- **Project type:** Library (`uv init --lib`; pass `--app` for a packaged application)
 - **Dev dependencies (`[dependency-groups] dev`):** `ruff`, `ty`, `pytest`, `pytest-cov`, `pytest-randomly`, `hypothesis`, `prek`
 - **Tool configs:** [pyproject-tools.toml](./resources/pyproject-tools.toml)
 - **Hooks:** `python-quality-checks` from [CATALOG.md](./resources/hooks/CATALOG.md)
@@ -22,7 +23,7 @@ Automates greenfield Python project setup with `uv`-managed Python, exact depend
 Check what the user already provided and briefly confirm any non-default choices before running the script:
 - Target directory (default: current workspace directory; must be greenfield without an existing `pyproject.toml`)
 - Project name and short description (optional; `uv init` derives the name from the directory if omitted)
-- Python version (default: `3.15`) and app vs. library (`--lib`)
+- Python version (default: `3.15`) and library (default) vs. app (`--app`)
 - Hooks to install from [CATALOG.md](./resources/hooks/CATALOG.md) (default: `python-quality-checks`; use `--no-hooks` to skip)
 
 If the user already specified everything or asked for defaults, proceed directly.
@@ -38,7 +39,7 @@ Common options:
 - `--name <project-name>`
 - `--description "<short description>"`
 - `--python <major.minor>` (default: `3.15`)
-- `--lib` (for libraries)
+- `--app` (for packaged applications)
 - `--hook <name>` (repeatable; overrides the default hook list)
 - `--no-hooks` (install no hooks)
 - `--list-hooks` (print available catalog hooks)

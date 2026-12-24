@@ -35,6 +35,7 @@ select = [
     "PLC",
     "RUF",
 ]
+ignore = ["unspecified-encoding", "undocumented-magic-method"]
 
 [tool.ruff.lint.isort]
 split-on-trailing-comma = false
@@ -49,6 +50,7 @@ convention = "google"
     "undocumented-public-method",
     "undocumented-public-function",
     "undocumented-public-package",
+    "undocumented-public-init",
     "DOC",
     "assert",
 ]
