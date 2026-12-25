@@ -1,87 +1,4 @@
 # ┌────────────────┐
-# │ UV             │
-# └────────────────┘
-[tool.uv]
-add-bounds = "exact"
-
-# ┌────────────────┐
-# │ RUFF           │
-# └────────────────┘
-[tool.ruff]
-line-length = 100
-extend-exclude = [".agents"]
-
-[tool.ruff.lint]
-preview = true
-select = [
-    "F",
-    "E",
-    "W",
-    "I",
-    "D",
-    "DOC",
-    "B",
-    "S",
-    "UP",
-    "ANN",
-    "PYI",
-    "PT",
-    "C90",
-    "BLE",
-    "SIM",
-    "N",
-    "PLE",
-    "PLW",
-    "PLC",
-    "RUF",
-]
-ignore = ["unspecified-encoding", "undocumented-magic-method"]
-
-[tool.ruff.lint.isort]
-split-on-trailing-comma = false
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = [
-    "undocumented-public-module",
-    "undocumented-public-class",
-    "undocumented-public-method",
-    "undocumented-public-function",
-    "undocumented-public-package",
-    "undocumented-public-init",
-    "DOC",
-    "assert",
-]
-
-[tool.ruff.format]
-quote-style = "single"
-skip-magic-trailing-comma = true
-docstring-code-format = true
-
-# ┌────────────────┐
-# │ TY             │
-# └────────────────┘
-[tool.ty.src]
-exclude = [".agents"]
-
-[tool.ty.rules]
-dynamic-function-decorator-return = "error"
-missing-type-argument = "error"
-unsound-return = "error"
-unused-ignore-comment = "error"
-redundant-cast = "error"
-
-# ┌────────────────┐
-# │ PYTEST         │
-# └────────────────┘
-[tool.pytest]
-testpaths = ["tests"]
-strict = true
-addopts = ["-q", "--tb=short", "-p", "no:cacheprovider"]
-
-# ┌────────────────┐
 # │ COVERAGE       │
 # └────────────────┘
 [tool.coverage.run]
@@ -105,19 +22,102 @@ UV_NO_SYNC = "1"
 [[tool.prek.repos]]
 repo = "builtin"
 hooks = [
-    { id = "check-added-large-files" },
-    { id = "check-merge-conflict" },
-    { id = "check-toml" },
-    { id = "check-yaml" },
-    { id = "end-of-file-fixer", stage_fixed = true },
-    { id = "trailing-whitespace", stage_fixed = true },
+  { id = "check-added-large-files" },
+  { id = "check-merge-conflict" },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "end-of-file-fixer", stage_fixed = true },
+  { id = "trailing-whitespace", stage_fixed = true },
 ]
 
 [[tool.prek.repos]]
 repo = "local"
 hooks = [
-    { id = "ruff-check", name = "ruff check", entry = "uv run ruff check --fix", language = "system", types_or = ["python", "pyi"], require_serial = true, stage_fixed = true },
-    { id = "ruff-format", name = "ruff format", entry = "uv run ruff format", language = "system", types_or = ["python", "pyi"], require_serial = true, stage_fixed = true },
-    { id = "ty-check", name = "ty check", entry = "uv run ty check", language = "system", types_or = ["python", "pyi"], pass_filenames = false, include_deleted = true },
-    { id = "pytest", name = "pytest", entry = "uv run pytest", language = "system", types_or = ["python", "pyi"], pass_filenames = false, include_deleted = true },
+  { id = "ruff-check", name = "ruff check", entry = "uv run ruff check --fix", language = "system", types_or = ["python", "pyi"], require_serial = true, stage_fixed = true },
+  { id = "ruff-format", name = "ruff format", entry = "uv run ruff format", language = "system", types_or = ["python", "pyi"], require_serial = true, stage_fixed = true },
+  { id = "ty-check", name = "ty check", entry = "uv run ty check", language = "system", types_or = ["python", "pyi"], pass_filenames = false, include_deleted = true },
+  { id = "pytest", name = "pytest", entry = "uv run pytest", language = "system", types_or = ["python", "pyi"], pass_filenames = false, include_deleted = true },
 ]
+
+# ┌────────────────┐
+# │ PYTEST         │
+# └────────────────┘
+[tool.pytest]
+addopts = ["-q", "--tb=short", "-p", "no:cacheprovider"]
+strict = true
+testpaths = ["tests"]
+
+# ┌────────────────┐
+# │ RUFF           │
+# └────────────────┘
+[tool.ruff]
+line-length = 100
+extend-exclude = [".agents"]
+
+[tool.ruff.lint]
+preview = true
+select = [
+  "F",
+  "E",
+  "W",
+  "I",
+  "D",
+  "DOC",
+  "B",
+  "S",
+  "UP",
+  "ANN",
+  "PYI",
+  "PT",
+  "C90",
+  "BLE",
+  "SIM",
+  "N",
+  "PLE",
+  "PLW",
+  "PLC",
+  "RUF",
+]
+ignore = ["unspecified-encoding", "undocumented-magic-method"]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "undocumented-public-module",
+  "undocumented-public-class",
+  "undocumented-public-method",
+  "undocumented-public-function",
+  "undocumented-public-package",
+  "undocumented-public-init",
+  "DOC",
+  "assert",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+skip-magic-trailing-comma = true
+docstring-code-format = true
+
+# ┌────────────────┐
+# │ TY             │
+# └────────────────┘
+[tool.ty.src]
+exclude = [".agents"]
+
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+unsound-return = "error"
+unused-ignore-comment = "error"
+redundant-cast = "error"
+
+# ┌────────────────┐
+# │ UV             │
+# └────────────────┘
+[tool.uv]
+add-bounds = "exact"

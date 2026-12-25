@@ -1,7 +1,7 @@
 ---
 name: python-project-setup
 description: Use this skill when the user asks to set up, initialize, scaffold, or bootstrap a new greenfield Python project using uv, ruff, ty, pytest, hypothesis, and project-scoped Antigravity hooks.
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # Python Project Setup
