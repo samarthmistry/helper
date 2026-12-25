@@ -1,0 +1,123 @@
+{
+    // ┌────────────────────────────────────────────────┐
+    // │ SECURITY, AI & UPDATES                         │
+    // └────────────────────────────────────────────────┘
+    "security.workspace.trust.untrustedFiles": "open",
+    "chat.disableAIFeatures": true,
+    "telemetry.telemetryLevel": "off",
+    "telemetry.feedback.enabled": false,
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ WORKBENCH & UI                                 │
+    // └────────────────────────────────────────────────┘
+    "workbench.colorTheme": "Dark Modern 2026",
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.enableExperiments": false,
+    "workbench.experimental.modernUI": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.list.smoothScrolling": true,
+    "window.density.layout": "compact",
+    "explorer.compactFolders": false,
+    "extensions.ignoreRecommendations": true,
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ EDITOR                                         │
+    // └────────────────────────────────────────────────┘
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.fontFamily": "'JetBrains Mono'",
+    "editor.fontLigatures": true,
+    "editor.fontSize": 13,
+    "editor.letterSpacing": 0.3,
+    "editor.minimap.renderCharacters": false,
+    "editor.smoothScrolling": true,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "files.associations": {
+        "NOTICE": "plaintext"
+    },
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ TERMINAL                                       │
+    // └────────────────────────────────────────────────┘
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.initialHint": false,
+    "terminal.integrated.scrollback": 5000,
+    "terminal.integrated.smoothScrolling": true,
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.files.newUntitledFile"
+    ],
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ PYTHON                                         │
+    // └────────────────────────────────────────────────┘
+    "python.createEnvironment.trigger": "off",
+    "python.experiments.enabled": false,
+    "python.languageServer": "None",
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    "autoDocstring.docstringFormat": "google-notypes",
+    "ruff.codeAction.disableRuleComment": {
+        "enable": false
+    },
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.hypothesis": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true,
+    },
+    "files.watcherExclude": {
+        "**/__pycache__/**": true,
+        "**/.hypothesis/**": true,
+        "**/.mypy_cache/**": true,
+        "**/.pytest_cache/**": true,
+        "**/.ruff_cache/**": true,
+        "**/.venv/**": true,
+    },
+    "search.exclude": {
+        "**/__pycache__": true,
+        "**/.hypothesis": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true,
+        "**/.venv": true
+    },
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ JUPYTER & NOTEBOOKS                            │
+    // └────────────────────────────────────────────────┘
+    "jupyter.askForKernelRestart": false,
+    "jupyter.experiments.enabled": false,
+    // "jupyter.runStartupCommands": [
+    //     "%load_ext autoreload",
+    //     "%autoreload 2"
+    // ],
+    // "notebook.cellToolbarLocation": {
+    //     "default": "right",
+    //     "jupyter-notebook": "left"
+    // },
+    "notebook.diff.ignoreMetadata": true,
+    "notebook.diff.ignoreOutputs": true,
+    "notebook.lineNumbers": "on",
+    "notebook.output.scrolling": true,
+    "notebook.output.textLineLimit": 20,
+    "notebook.output.wordWrap": true,
+    //
+    //
+    // ┌────────────────────────────────────────────────┐
+    // │ MISC                                           │
+    // └────────────────────────────────────────────────┘
+    "[toml]": {
+        "editor.defaultFormatter": "tombi-toml.tombi",
+    },
+}
