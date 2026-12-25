@@ -125,6 +125,7 @@ required-version = ">=0.14.0"
 exclude-newer = "7 days"
 no-build = true
 environments = ["platform_python_implementation == 'CPython'"]
+preview-features = ["malware-check"]
 
 [tool.uv.audit]
 malware-check = true
